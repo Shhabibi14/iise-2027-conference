@@ -132,3 +132,61 @@ fig.legend(h, l, ncol=6, loc="upper center", bbox_to_anchor=(0.5, 1.1), fontsize
 fig.tight_layout()
 save(fig, MAIN, "Fig3_cost_recovery")
 print("ok")
+
+
+# ---------- Graphical abstract (Elsevier: >= 1328 x 531 px, readable at 13 x 5 cm) ----------
+from matplotlib.patches import FancyArrowPatch
+GA = os.path.join(HERE, "graphical-abstract")
+fig = plt.figure(figsize=(13 / 2.54 * 2, 5 / 2.54 * 2))   # 2x the print size, so text halves cleanly
+ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 130); ax.set_ylim(0, 50); ax.axis("off")
+ax.grid(False)
+BLUE, GREY, LIGHT = S[0], "#8a8a8a", "#eef4fc"
+
+def panel_title(x, txt):
+    ax.text(x, 46.5, txt, fontsize=13, fontweight="bold", color=TEXT, va="center")
+
+# 1. Problem
+panel_title(2, "After a system change")
+chips = [("Changeover 18–22 min", "?"), ("Scrap rate ≤ 2%", "?"), ("Flow conservation", "✓")]
+for k, (txt, mark) in enumerate(chips):
+    y = 35 - k * 8.2
+    ax.add_patch(FancyBboxPatch((2, y), 33, 6, boxstyle="round,pad=0.3,rounding_size=1.2",
+                                fc="#f5f5f5", ec=GREY, lw=1))
+    ax.text(4, y + 3, txt, fontsize=10.5, va="center", color=TEXT)
+    ax.text(32.5, y + 3, mark, fontsize=13, va="center", ha="center",
+            color=TEXT if mark == "?" else S[5], fontweight="bold")
+ax.text(2, 7.5, "Reuse all: risky", fontsize=10.5, color=TEXT2)
+ax.text(2, 3.0, "Revalidate all: slow", fontsize=10.5, color=TEXT2)
+
+ax.add_patch(FancyArrowPatch((38, 25), (44, 25), arrowstyle="-|>", mutation_scale=18, color=GREY, lw=1.5))
+
+# 2. Approach
+panel_title(46, "Item-level validation policy")
+steps = ["Context-dependency graph", "Validity model from past changes",
+         "Local shift warnings", "Two-step evidence planner"]
+for k, txt in enumerate(steps):
+    y = 36 - k * 7.6
+    ax.add_patch(FancyBboxPatch((46, y), 36, 5.6, boxstyle="round,pad=0.3,rounding_size=1.2",
+                                fc=LIGHT, ec=BLUE, lw=1.1))
+    ax.text(64, y + 2.8, txt, fontsize=10.5, ha="center", va="center", color=TEXT)
+ax.text(64, 4.2, "→  reuse · test · refer to engineers", fontsize=10.5, ha="center",
+        color=TEXT, fontweight="bold")
+
+ax.add_patch(FancyArrowPatch((85, 25), (91, 25), arrowstyle="-|>", mutation_scale=18, color=GREY, lw=1.5))
+
+# 3. Findings (line study, Table 11)
+panel_title(93, "Findings (5-station line)")
+bars = [("Cost", 32.42, 16.67, 35), ("Correct reuse", 4.52, 14.98, 35)]
+for k, (lab, fixed, learned, vmax) in enumerate(bars):
+    y0 = 35 - k * 13
+    ax.text(93, y0 + 4.6, lab, fontsize=10.5, color=TEXT, fontweight="bold")
+    for j, (name, v, col) in enumerate([("Fixed graph", fixed, GREY), ("Learned", learned, BLUE)]):
+        y = y0 - j * 4.2
+        w = 22 * v / vmax
+        ax.add_patch(plt.Rectangle((105, y), w, 3.2, color=col, lw=0))
+        ax.text(104, y + 1.6, name, fontsize=9, ha="right", va="center", color=TEXT2)
+        ax.text(105 + w + 0.8, y + 1.6, f"{v:.2f}", fontsize=9, va="center", color=TEXT)
+ax.text(93, 7.6, "Local shift warnings: clearest gain", fontsize=10, color=TEXT)
+ax.text(93, 3.2, "Learned cross-item links: small gain", fontsize=10, color=TEXT)
+save(fig, GA, "graphical_abstract")
+print("graphical abstract ok")

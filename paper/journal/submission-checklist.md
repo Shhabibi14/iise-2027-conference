@@ -38,6 +38,7 @@ Find every open item with: `grep -n "\[\[" *.md`
 | Item | C&IE (Elsevier) | IJPR (Taylor & Francis) |
 |---|---|---|
 | Highlights | Required: 3–5 bullets, ≤85 characters each (highlights.md) | Not used; delete |
+| Graphical abstract | Upload figures/graphical-abstract/graphical_abstract.pdf (or .tif); 6296 × 2482 px, 13:5 | Not used |
 | Abstract | Check the limit on the Guide for Authors (current: 192 words) | Check the limit (current: 192 words) |
 | Keywords | 6 provided | 6 provided |
 | References | Any consistent style at first submission ("Your Paper Your Way"); APA used | APA author–date required; already APA |
