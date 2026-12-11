@@ -7,8 +7,20 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
-out = sys.argv[1]
-os.makedirs(out, exist_ok=True)
+HERE = os.path.dirname(os.path.abspath(__file__))
+MAIN = os.path.join(HERE, "main")
+os.makedirs(MAIN, exist_ok=True)
+
+
+def save(fig, folder, name):
+    """Write one figure as 600-dpi PNG (manuscript), vector PDF and 600-dpi LZW TIFF (upload)."""
+    os.makedirs(folder, exist_ok=True)
+    base = os.path.join(folder, name)
+    fig.savefig(base + ".png", bbox_inches="tight", dpi=600)
+    fig.savefig(base + ".pdf", bbox_inches="tight")
+    fig.savefig(base + ".tif", bbox_inches="tight", dpi=600,
+                pil_kwargs={"compression": "tiff_lzw"})
+    plt.close(fig)
 
 TEXT = "#191919"; TEXT2 = "#666666"; GRID = "#e6e6e6"
 S = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
@@ -17,7 +29,7 @@ plt.rcParams.update({
     "axes.labelcolor": TEXT, "xtick.color": TEXT2, "ytick.color": TEXT2,
     "axes.spines.top": False, "axes.spines.right": False,
     "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
-    "axes.axisbelow": True, "savefig.dpi": 600, "legend.frameon": False,
+    "axes.axisbelow": True, "savefig.dpi": 600, "pdf.fonttype": 42, "legend.frameon": False,
 })
 
 # ---------- Figure 1: architecture ----------
@@ -43,7 +55,7 @@ arrow(89.5, 13.5, 89.5, 9.2)
 arrow(84, 23.6, 37, 23.6, rad=0.25)
 ax.text(60.5, 31.2, "observed evidence updates the posterior", ha="center",
         fontsize=7.5, color=TEXT2, style="italic")
-fig.savefig(f"{out}/fig1_architecture.png", bbox_inches="tight"); plt.close(fig)
+save(fig, MAIN, "Fig1_architecture")
 
 # ---------- Figure 2: guard study (Table 6) ----------
 conds = ["Equipment", "Relocation", "Combined", "Crew/\nsupplier", "Extreme\nequipment"]
@@ -69,7 +81,7 @@ ax.annotate("global guard\nover-refers", xy=(4 - 0.5 * (w + .012), 36.4),
             arrowprops=dict(arrowstyle="-", color=TEXT2, lw=0.7))
 ax.set_ylim(0, 48)
 ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.14), fontsize=8)
-fig.savefig(f"{out}/fig2_guard_study.png", bbox_inches="tight"); plt.close(fig)
+save(fig, MAIN, "Fig2_guard_study")
 
 # ---------- Figure 3: integrated evaluation, cost vs correct reuse (Table 7) ----------
 # (cost, correct, wrong)
@@ -118,5 +130,5 @@ h, l = axs[1].get_legend_handles_labels()
 fig.legend(h, l, ncol=6, loc="upper center", bbox_to_anchor=(0.5, 1.1), fontsize=7,
            handletextpad=0.2, columnspacing=0.9)
 fig.tight_layout()
-fig.savefig(f"{out}/fig3_cost_recovery.png", bbox_inches="tight"); plt.close(fig)
+save(fig, MAIN, "Fig3_cost_recovery")
 print("ok")

@@ -153,7 +153,7 @@ The constraints in (4) bound population expectations, not individual episodes. F
 
 Figure 1 shows the architecture. Historical changes and the target context feed a validity model (Section 4.1). Observed evidence updates it (Section 4.2). Local shift warnings and a conservative screen limit reuse in unfamiliar contexts (Section 4.3). A screening rule makes terminal decisions (Section 4.4), and a lookahead planner selects evidence (Section 4.5). Section 4.6 gives the exact benchmark.
 
-![Figure 1. Architecture of the validation framework. Historical changes and the target context determine a context-weighted validity model; evidence selected by the planner updates the posterior until the planner stops and each item is reused or referred to engineers.](figures/fig1_architecture.png){width=100%}
+![Figure 1. Architecture of the validation framework. Historical changes and the target context determine a context-weighted validity model; evidence selected by the planner updates the posterior until the planner stops and each item is reused or referred to engineers.](figures/main/Fig1_architecture.png){width=100%}
 
 ### 4.1 Context-weighted latent-pattern validity model
 
@@ -339,7 +339,7 @@ Table 9 shows that a fixed strong-dependency graph is the cheapest policy only w
 
 Figure 2 and Table 10 report 400 fresh scenarios from the line with a single observed channel. Under the unfamiliar crew/supplier shift, unguarded online adaptation reuses invalid knowledge heavily: incorrect reuse is 3.775 items and cost is 44.112. Local warnings reduce incorrect reuse to 0.050 and cost to 15.625, while correct reuse is essentially unchanged (14.538 to 14.638). Under an extreme equipment change, a global guard refers nearly everything (cost 36.400). The local guard costs 21.587 and raises correct reuse from 5.838 to 15.775 relative to the global guard. In that condition, however, unguarded adaptation is cheapest (7.263) with no observed incorrect reuse. Local warnings are therefore the best compromise across conditions but not the best policy in every condition.
 
-![Figure 2. Shift-guard study: mean cost per episode by type of system change (400 scenarios, single observed channel). Local warnings avoid the failure of unguarded reuse under unfamiliar shifts and the over-referral of a global guard under extreme equipment change.](figures/fig2_guard_study.png){width=100%}
+![Figure 2. Shift-guard study: mean cost per episode by type of system change (400 scenarios, single observed channel). Local warnings avoid the failure of unguarded reuse under unfamiliar shifts and the over-referral of a global guard under extreme equipment change.](figures/main/Fig2_guard_study.png){width=100%}
 
 : Table 10. Shift-guard study: mean cost per episode.
 
@@ -361,7 +361,7 @@ Table 11 reports all policies in all four environments, and Figure 3 plots cost 
 
 MiniFab is the hardest environment. Every learned policy costs more than the fixed graph (30.17–30.58 vs 28.82), and 69–77% of learned-policy episodes contain at least one incorrect reuse. Validating every item does not help: it yields the highest incorrect reuse (2.02) and an 81% episode failure rate. This indicates that the available short observations predict held-out validity poorly. The simulated targeted channel raises correct reuse to 10.23 items, showing that the bottleneck is evidence quality rather than planning. This gain is conditional on the assumed 92% accuracy.
 
-![Figure 3. Integrated evaluation: mean cost versus mean correct reuse per episode. Points toward the upper left are better. *Hybrid uses a simulated targeted channel and is a sensitivity analysis.](figures/fig3_cost_recovery.png){width=100%}
+![Figure 3. Integrated evaluation: mean cost versus mean correct reuse per episode. Points toward the upper left are better. *Hybrid uses a simulated targeted channel and is a sensitivity analysis.](figures/main/Fig3_cost_recovery.png){width=100%}
 
 : Table 11. Integrated evaluation, held-out episodes: mean cost, incorrect reuse ($N^{\mathrm{IR}}$), correct reuse ($N^{\mathrm{CR}}$), queries, and percentage of episodes with any incorrect reuse. *Hybrid uses simulated evidence.
 

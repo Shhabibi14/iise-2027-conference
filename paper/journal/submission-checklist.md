@@ -43,7 +43,7 @@ Find every open item with: `grep -n "\[\[" *.md`
 | References | Any consistent style at first submission ("Your Paper Your Way"); APA used | APA author–date required; already APA |
 | Anonymization | Check single vs double-anonymized; manuscript.md is anonymized and title-page.md is separate | Single-anonymized: you may merge the title page into the manuscript |
 | Cover letter | Addressed to C&IE; change journal name for IJPR | Same |
-| Figures | Upload separately; PNGs in figures/ are 600 dpi | Same |
+| Figures | Upload each file from figures/main separately (PDF or TIFF) | Same |
 
 ## E. Regenerating the Word files
 
@@ -55,4 +55,4 @@ pandoc highlights.md -o highlights.docx
 pandoc cover-letter.md -o cover-letter.docx
 ```
 
-Figures are generated from the manuscript's own table values by `make_figs.py` (copied into figures/).
+Figures are generated from the manuscript's own table values by `figures/make_figs.py` into `figures/main`, `figures/supplementary` and `figures/graphical-abstract` (PNG, PDF and TIFF each); see `figures/README.md`.
