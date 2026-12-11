@@ -363,7 +363,7 @@ MiniFab is the hardest environment. Every learned policy costs more than the fix
 
 ![Figure 3. Integrated evaluation: mean cost versus mean correct reuse per episode. Points toward the upper left are better. *Hybrid uses a simulated targeted channel and is a sensitivity analysis.](figures/main/Fig3_cost_recovery.png){width=100%}
 
-: Table 11. Integrated evaluation, held-out episodes: mean cost, incorrect reuse ($N^{\mathrm{IR}}$), correct reuse ($N^{\mathrm{CR}}$), queries, and percentage of episodes with any incorrect reuse. *Hybrid uses simulated evidence.
+: Table 11. Integrated evaluation, held-out episodes: mean cost, incorrect reuse ($N^{\mathrm{IR}}$), correct reuse ($N^{\mathrm{CR}}$), queries, and percentage of episodes with any incorrect reuse. *Hybrid uses simulated evidence. Results for every policy are in Supplementary Table S1.
 
 | Environment | Policy | Cost | $N^{\mathrm{IR}}$ | $N^{\mathrm{CR}}$ | Queries | Any wrong (%) |
 |---|---|---|---|---|---|---|
@@ -426,11 +426,11 @@ Table 14 reports the exact and decomposed robust LPs. For 25 items with 25 obser
 | 25-item fixed greedy | 40.777 | 1.150 | 7.649 | 25.000 |
 | 25-item grouped robust | 33.140 | 0.883 | 7.649 | 17.441 |
 
-Historical data have a cost that the integrated evaluation does not charge. In the 3-item model under strong dependence, 20 and 100 historical records reduce the online cost from 3.598 to 3.531 and 3.484. At 0.6 per record amortized over 100 deployments, they add 0.12 and 0.60 per deployment, so learning without history is cheapest at this horizon. The 20-record archive breaks even only after approximately 180 deployments. The value of a historical archive therefore depends on how often the organization reconfigures.
+Historical data have a cost that the integrated evaluation does not charge. In the 3-item model under strong dependence, 20 and 100 historical records reduce the online cost from 3.598 to 3.531 and 3.484. At 0.6 per record amortized over 100 deployments, they add 0.12 and 0.60 per deployment, so learning without history is cheapest at this horizon. The 20-record archive breaks even only after approximately 180 deployments. The value of a historical archive therefore depends on how often the organization reconfigures (Supplementary Table S3).
 
 ### 6.6 Sensitivity analysis
 
-[[TO COMPLETE A3: on the line and MiniFab calibration sets, vary (i) the cost ratio $C^{\mathrm{IR}}/C^{\mathrm{LV}}\in\{2,5,10,20\}$; (ii) $\alpha\in\{0.05,0.10,0.25\}$ and $\eta\in\{0.25,0.5,1.0,1.5\}$; (iii) $\lambda\in\{0,2,4,8,16\}$; (iv) $\delta_i$ for warned items in $\{0.15,0.35,0.55\}$; (v) the shrinkage weight 0.65 in $\{0.5,0.65,0.8\}$. Present the resulting risk–recovery frontier ($N^{\mathrm{IR}}$ vs $N^{\mathrm{CR}}$) for Unified 2-step and Independent 2-step in one figure, and state whether the ranking in Table 12 changes.]]
+Full sensitivity results are reported in Supplementary Section S6. [[TO COMPLETE A3: on the line and MiniFab calibration sets, vary (i) the cost ratio $C^{\mathrm{IR}}/C^{\mathrm{LV}}\in\{2,5,10,20\}$; (ii) $\alpha\in\{0.05,0.10,0.25\}$ and $\eta\in\{0.25,0.5,1.0,1.5\}$; (iii) $\lambda\in\{0,2,4,8,16\}$; (iv) $\delta_i$ for warned items in $\{0.15,0.35,0.55\}$; (v) the shrinkage weight 0.65 in $\{0.5,0.65,0.8\}$. Present the resulting risk–recovery frontier ($N^{\mathrm{IR}}$ vs $N^{\mathrm{CR}}$) for Unified 2-step and Independent 2-step in one figure, and state whether the ranking in Table 12 changes.]]
 
 ## 7. Discussion
 
@@ -440,7 +440,7 @@ The results support a conditional answer rather than universal dominance of any 
 
 - **Assumed dependency structure pays off only when it is right.** A fixed strong graph is best when strong dependence holds and worst under weak, independent or wrongly linked structure (Table 9). Assumed structure is therefore a liability unless it is checked against historical data.
 - **Item-specific shift warnings are worth adopting.** Local warnings prevented the largest losses of unguarded reuse under unfamiliar shifts while referring far fewer valid items than a global guard (Table 10). They were also the ablation component with the largest recovery gain in the integrated evaluation (Table 12). Under extreme but benign changes, any guard is unnecessarily cautious.
-- **Learned cross-item dependence adds little when histories are short or evidence is weak.** The latent-pattern prior saved queries on the line but did not improve decisions, and it changed nothing on CNC or MiniFab. This agrees with the CNC and MiniFab analyses in Appendix A, where learned joint and independent models made identical aggregate decisions. Shared latent patterns help only if the associations persist into the target system.
+- **Learned cross-item dependence adds little when histories are short or evidence is weak.** The latent-pattern prior saved queries on the line but did not improve decisions, and it changed nothing on CNC or MiniFab. This agrees with the CNC and MiniFab analyses in Supplementary Section S5, where learned joint and independent models made identical aggregate decisions. Shared latent patterns help only if the associations persist into the target system.
 - **Evidence quality bounds what planning can achieve.** Lookahead adds little when available observations predict held-out validity poorly, as on MiniFab. There, a more informative (simulated) test would roughly double recovery. Investment in better tests may matter more than investment in smarter test selection.
 
 ### 7.2 Managerial implications
@@ -470,33 +470,16 @@ Manufacturing knowledge validation after system change can be modelled as a sequ
 
 Four directions follow. First, an independent prospective study with fixed hyperparameters and a third machine or plant would test external validity. Second, controlled perturbations of the dependency graph (10%, 20% and 30% of edges removed or added) would quantify robustness to engineering misspecification. Third, distribution-free risk control (Bates et al., 2021; Angelopoulos et al., 2025) could be adapted to grouped, temporally dependent validation data to replace heuristic posterior limits with guarantees. Fourth, real targeted tests, shadow-mode operation and expert assessment, each with measured cost and accuracy, would replace the simulated channel and move the framework from a research prototype toward industrial use.
 
-## Appendix A. Additional analyses under an alternative protocol
+## Supplementary material
 
-The analyses in this appendix use a different protocol from Section 6.3: different splits, direction-balanced CNC folds and the full 252 MiniFab evaluation blocks. They are not directly comparable to Table 11 and are reported for completeness.
+Supplementary material associated with this article is provided as a separate file. It contains:
 
-**CNC.** With broad source ranges, mean validity of the six numerical items is 7.8% for HERMLE→Spinner and 25.6% for Spinner→HERMLE. The two directional predicates have mean validity 91.7% and 96.2%. Relational knowledge therefore transferred far better than numerical thresholds. With two machines and two relational items, this is a hypothesis-generating observation. Table A1 shows that learned independent and learned joint models make identical aggregate decisions, and a robust policy halves the number of tests with the same decisions.
-
-: Table A1. CNC study, direction-balanced means on 31 held-out sessions.
-
-| Policy | Cost | $N^{\mathrm{IR}}$ | $N^{\mathrm{CR}}$ | Tests |
-|---|---|---|---|---|
-| Adaptive | 12.732 | 0.342 | 0.143 | 4.000 |
-| Fixed | 11.476 | 0.271 | 0.414 | 4.000 |
-| Learned independent | 6.988 | 0.104 | 1.824 | 4.000 |
-| Learned joint | 6.988 | 0.104 | 1.824 | 4.000 |
-| Robust (matched recovery) | 4.991 | 0.104 | 1.824 | 2.003 |
-| Robust (target) | 3.614 | 0.104 | 1.511 | 0.000 |
-
-**MiniFab.** On all 252 blocks (Table A2), a recovery-aware policy using observed evidence reduces cost by 23.7% relative to the fixed graph and increases correct reuse by 15.4%. Independent inference is cheaper but recovers less. The hybrid policy recovers most, but 43.7% of its episodes still contain at least one incorrect reuse.
-
-: Table A2. MiniFab, all 252 evaluation blocks. Hybrid uses a simulated 92%-accurate targeted channel.
-
-| Policy | Cost | $N^{\mathrm{IR}}$ | $N^{\mathrm{CR}}$ | Tests |
-|---|---|---|---|---|
-| Fixed | 36.175 | 1.341 | 4.992 | 8.000 |
-| Independent | 25.246 | 0.734 | 3.421 | 0.000 |
-| Recovery-aware (observed) | 27.600 | 1.321 | 5.762 | 2.504 |
-| Hybrid two-step | 33.301 | 0.627 | 8.476 | 11.405 |
+- complete results for every policy (Table S1) and incorrect-reuse and episode-failure plots (Figure S1);
+- item definitions and data preparation (Section S2);
+- model and algorithm details (Section S3);
+- exact-benchmark and value-of-history details (Section S4);
+- analyses under an alternative protocol (Section S5);
+- reproducibility information (Section S7).
 
 ## Data availability
 

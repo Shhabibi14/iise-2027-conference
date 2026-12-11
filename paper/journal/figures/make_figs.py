@@ -190,3 +190,57 @@ ax.text(93, 7.6, "Local shift warnings: clearest gain", fontsize=10, color=TEXT)
 ax.text(93, 3.2, "Learned cross-item links: small gain", fontsize=10, color=TEXT)
 save(fig, GA, "graphical_abstract")
 print("graphical abstract ok")
+
+
+# ---------- Supplementary figures ----------
+SUP = os.path.join(HERE, "supplementary")
+
+# Fig. S2: controlled study (manuscript Table 9)
+conds9 = ["Independent", "Weak", "Mixed", "Strong", "Wrong links"]
+t9 = {"Fixed graph": [20.916, 20.128, 18.216, 15.592, 19.020],
+      "Independent": [17.332, 17.652, 17.528, 17.248, 17.536],
+      "Adaptive": [17.876, 17.796, 16.992, 16.308, 18.044]}
+fig, ax = plt.subplots(figsize=(6.0, 2.8))
+for k, (name, vals) in enumerate(t9.items()):
+    ax.scatter(vals, range(len(conds9)), s=40, marker=["s", "o", "D"][k], color=S[k],
+               edgecolor="white", linewidth=0.8, label=name, zorder=3)
+ax.set_yticks(range(len(conds9))); ax.set_yticklabels(conds9); ax.invert_yaxis()
+ax.set_xlabel("Mean cost per episode (budget 8)"); ax.set_ylabel("True dependency")
+ax.grid(axis="y", visible=False)
+ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.2), fontsize=8)
+save(fig, SUP, "FigS2_controlled_study")
+
+# Fig. S1: incorrect reuse and episode failure rate (manuscript Table 11)
+envs = ["HERMLE", "Line", "MiniFab", "Spinner"]
+pol = ["Fixed graph", "Independent 2-step", "Global guard 1-step", "Unified 2-step", "Hybrid 2-step*", "Validate all"]
+ir = {"HERMLE": [0.00, 0.00, 0.00, 0.00, 0.00, 0.25], "Line": [0.15, 0.17, 0.17, 0.17, 0.19, 0.46],
+      "MiniFab": [0.77, 1.69, 1.60, 1.71, 1.62, 2.02], "Spinner": [0.44, 0.56, 0.56, 0.56, 0.56, 1.00]}
+aw = {"HERMLE": [0.0, 0.0, 0.0, 0.0, 0.0, 25.0], "Line": [12.5, 16.7, 16.7, 16.7, 16.7, 33.3],
+      "MiniFab": [60.4, 77.1, 68.8, 77.1, 72.9, 81.2], "Spinner": [44.4, 33.3, 33.3, 33.3, 33.3, 77.8]}
+fig, axs = plt.subplots(1, 2, figsize=(7.4, 2.9))
+w = 0.13
+for a, data, lab in ((axs[0], ir, "Mean incorrect reuse (items)"), (axs[1], aw, "Episodes with any incorrect reuse (%)")):
+    for k, p in enumerate(pol):
+        xs = [i + (k - 2.5) * (w + 0.008) for i in range(len(envs))]
+        a.bar(xs, [data[e][k] for e in envs], width=w, color=S[k], label=p, edgecolor="white", linewidth=0.4)
+    a.set_xticks(range(len(envs))); a.set_xticklabels(envs); a.set_ylabel(lab, fontsize=8)
+    a.grid(axis="x", visible=False); a.tick_params(labelsize=7.5)
+h, l = axs[0].get_legend_handles_labels()
+fig.legend(h, l, ncol=6, loc="upper center", bbox_to_anchor=(0.5, 1.08), fontsize=7, handletextpad=0.3, columnspacing=0.8)
+fig.tight_layout()
+save(fig, SUP, "FigS1_incorrect_reuse")
+
+# Fig. S3: CNC transferability of numerical vs relational items (Supplementary Section S5)
+dirs = ["HERMLE → Spinner", "Spinner → HERMLE"]
+num, rel = [7.8, 25.6], [91.7, 96.2]
+fig, ax = plt.subplots(figsize=(5.0, 2.7))
+for k, (name, vals) in enumerate([("Numerical ranges (6 items)", num), ("Directional contrasts (2 items)", rel)]):
+    xs = [i + (k - 0.5) * 0.36 for i in range(2)]
+    ax.bar(xs, vals, width=0.34, color=S[k], label=name, edgecolor="white", linewidth=0.6)
+    for x, v in zip(xs, vals):
+        ax.text(x, v + 1.5, f"{v:.1f}%", ha="center", fontsize=8, color=TEXT)
+ax.set_xticks(range(2)); ax.set_xticklabels(dirs); ax.set_ylim(0, 110)
+ax.set_ylabel("Mean held-out validity (%)"); ax.grid(axis="x", visible=False)
+ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, 1.17), fontsize=7.5)
+save(fig, SUP, "FigS3_cnc_transferability")
+print("supplementary ok")

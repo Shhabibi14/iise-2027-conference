@@ -20,6 +20,7 @@ Find every open item with: `grep -n "\[\[" *.md`
 | B2 | Table 7 | Does "Global guard 1-step" use the latent-pattern mixture (so that it differs from Unified 1-step only in warning type)? The ablation interpretation depends on it. |
 | B3 | Table 13 | Are "Cal. min. K / Cal. max. W" the fixed-graph targets (as now labelled) or the selected policy's calibration values? |
 | B4 | §6.3 | Validate-all has the highest incorrect reuse. Confirm which decision rule it uses after observing evidence, and add one sentence explaining why. |
+| B6 | Supp. Table S2 | Exact list of the six numerical CNC items (which phase each refers to). |
 | B5 | §5.2 | Line evaluation n = 48 = 12 episodes × 4 regimes (equipment, relocation, combined, crew/supplier). Confirm. |
 
 ## C. Front and back matter
@@ -28,6 +29,7 @@ Find every open item with: `grep -n "\[\[" *.md`
 |---|---|
 | A5 | Generative-AI declaration (required by both publishers). This rewrite was AI-assisted, so it must be disclosed. |
 | A6 | Article number for Martinez et al. (2025), *Scientific Data* 12. |
+| A7 | Random seeds in Supplementary Section S7. |
 | C1 | Title page: names, affiliations, ORCID, corresponding author. |
 | C2 | CRediT, funding, competing interests (title-page.md). |
 | C3 | Conference overlap: if the IISE 2027 paper covers part of this work, cite it and state the new elements in the cover letter and title page. |
@@ -45,15 +47,18 @@ Find every open item with: `grep -n "\[\[" *.md`
 | Anonymization | Check single vs double-anonymized; manuscript.md is anonymized and title-page.md is separate | Single-anonymized: you may merge the title page into the manuscript |
 | Cover letter | Addressed to C&IE; change journal name for IJPR | Same |
 | Figures | Upload each file from figures/main separately (PDF or TIFF) | Same |
+| Supplementary material | Upload supplementary.pdf as "Supplementary material" (figures are embedded) | Upload as "Supplemental online material" |
 
-## E. Regenerating the Word files
+## E. Regenerating the Word and PDF files
+
+From the repository root, in PowerShell (Word must be installed):
 
 ```
-cd paper/journal
-pandoc manuscript.md -o manuscript.docx --resource-path=.
-pandoc title-page.md -o title-page.docx
-pandoc highlights.md -o highlights.docx
-pandoc cover-letter.md -o cover-letter.docx
+Set-ExecutionPolicy -Scope Process Bypass
+& '.\paper\journal\build.ps1'
 ```
+
+This rebuilds manuscript, supplementary, title-page, highlights and cover-letter as .docx and .pdf.
+Figures: `python paper/journal/figures/make_figs.py` (needs matplotlib).
 
 Figures are generated from the manuscript's own table values by `figures/make_figs.py` into `figures/main`, `figures/supplementary` and `figures/graphical-abstract` (PNG, PDF and TIFF each); see `figures/README.md`.

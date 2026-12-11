@@ -75,6 +75,7 @@ $job = Start-Job -ArgumentList $here, $present, $log -ScriptBlock {
             foreach ($name in @('Table Caption', 'Image Caption')) {
                 try { $doc.Styles.Item($name).Font.Size = 10; $doc.Styles.Item($name).Font.Italic = $false } catch { }
             }
+            try { $st = $doc.Styles.Item('Subtitle'); $st.Font.Spacing = 0; $st.Font.Size = 13; $st.Font.Bold = $true } catch { }
             try { $sc = $doc.Styles.Item('Source Code'); $sc.Font.Size = 9.5; $sc.ParagraphFormat.LineSpacingRule = 0 } catch { }
             $ps = $doc.PageSetup
             $ps.TopMargin = 72; $ps.BottomMargin = 72; $ps.LeftMargin = 72; $ps.RightMargin = 72

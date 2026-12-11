@@ -19,8 +19,14 @@ Run: `python make_figs.py` (needs matplotlib). Each figure is written in three f
 
 ## supplementary/: figures in the Supplementary Material
 
-Listed in `supplementary.md`.
+| File | Caption (short) | Data source |
+|---|---|---|
+| `FigS1_incorrect_reuse` | Incorrect reuse and episode failure rate by environment | Table 11 / Table S1 |
+| `FigS2_controlled_study` | Controlled study: cost under five true dependency structures | Table 9 |
+| `FigS3_cnc_transferability` | CNC transfer: validity of numerical vs relational items | Section S5 |
 
 ## graphical-abstract/: Elsevier graphical abstract (C&IE only)
+
+`graphical_abstract` (6296 × 2482 px, 13:5): problem, policy, line-study findings (Table 11).
 
 Elsevier specification: minimum 531 × 1328 px (h × w), readable at 5 × 13 cm; TIFF, EPS, PDF or MS Office.
